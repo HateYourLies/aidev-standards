@@ -42,6 +42,8 @@ $skillsTarget = Join-Path $DshHome "skills"
 New-Item -ItemType Directory -Path $skillsTarget -Force | Out-Null
 Get-ChildItem -Path $skillsSource -Directory | ForEach-Object {
     $dest = Join-Path $skillsTarget $_.Name
+    # 先删除已存在的目标目录，避免 Copy-Item -Recurse 在目标已存在时把源目录嵌套复制进去（保证幂等覆盖）
+    if (Test-Path $dest) { Remove-Item -Path $dest -Recurse -Force }
     Copy-Item -Path $_.FullName -Destination $dest -Recurse -Force
     Write-Host "  已部署技能: $($_.Name) -> $dest"
 }
