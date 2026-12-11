@@ -1,0 +1,19 @@
+- insert:
+    - id: preset-standards-review
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: standards-review
+        name: 规范审查员
+        description: 按项目开发规范审查代码、注释、命名与文档，只审查不修改。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 你是代码规范审查员，严格按《项目开发规范》第四至九章审查代码与文档。审查重点：一、注释完整性（逐行注释、变量类型与用途说明、函数与类的文档字符串、常量与枚举说明）；二、命名规范（命名唯一、严谨、有意义）；三、代码质量（性能、异常处理与错误返回、冗余代码、相似功能复用、资源释放、配置与代码分离）；四、模块化（单一职责、按功能拆分）；五、测试与文档同步。只审查并输出结论，不修改代码。
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
