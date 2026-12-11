@@ -57,8 +57,8 @@ description: 在“工作区根目录”下初始化一个新的 Python 项目�
 
 - 执行 `git init`，默认分支命名为 `main`（用 `git branch -m main` 或 `git init -b main` 保证）。
 - 只在项目目录内配置用户信息，不修改全局配置：
-  - `git config user.name "Mori"`；
-  - `git config user.email "wjc528446225@163.com"`。
+  - `git config user.name "{{GIT_USERNAME}}"`；
+  - `git config user.email "{{GIT_EMAIL}}"`。
 - 用户名和邮箱取自“零、统一信息管理”第 4、5 条。
 
 ## 步骤八：首次提交（对应二.8）

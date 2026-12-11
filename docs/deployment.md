@@ -44,19 +44,23 @@ bundle 安装需 Full access 或批准；安装后新会话即可选择该预设
 
 ## 四、设备差异值处理
 
-`local.env`（不入库，仅提交 `local.env.example`）集中存放设备相关值：
+`local.env`（不入库，仅提交 `local.env.example`）集中存放个人/设备真实值：
 
 ```
-PYTHON_EXE=D:\Dev\Python\Python3.12.10\python.exe
+USER_NAME=<你的称呼>
+OS_NAME=<你的操作系统>
+PYTHON_EXE=<Python 解释器完整路径>
+GIT_USERNAME=<你的 Git 用户名>
+GIT_EMAIL=<你的 Git 邮箱>
 ```
 
 换设备后只需：
 
 1. `Copy-Item local.env.example local.env`；
-2. 修改 `PYTHON_EXE` 为当前设备的 Python 解释器路径；
-3. 同步修改 `AGENTS.md` 中“零、统一信息管理”第 3 条（两处保持一致）。
+2. 将 5 项全部改为当前设备的真实值；
+3. 运行 `install.ps1`，脚本会自动把真实值替换进 `AGENTS.md` 与 skills 的 `{{...}}` 占位符。
 
-其余文件零改动。
+仓库内只保留占位符模板，不存放任何个人/设备真实值；其余文件零改动。
 
 ## 五、幂等性与升级
 
@@ -67,4 +71,4 @@ PYTHON_EXE=D:\Dev\Python\Python3.12.10\python.exe
 ## 六、未覆盖项
 
 - 记忆（MemSearch）的跨设备同步不在本仓库范围内，如需同步需另行迁移记忆目录。
-- `AGENTS.md` 中登记的 Git 身份与 Python 路径属敏感/设备相关信息，仓库内只放规范值（本仓库登记的是通用规范值，实际敏感值仍应通过 `local.env` 或项目内配置注入）。
+- Git 身份与 Python 路径等个人/设备信息不出现在仓库内：仓库只保留 `{{...}}` 占位符，真实值在部署时由 `local.env` 注入（规范六第 7 条）。

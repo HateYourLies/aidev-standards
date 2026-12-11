@@ -44,7 +44,7 @@ cd aidev-standards
 
 ### 设备差异值
 
-换设备后若 Python 解释器路径不同，复制 `local.env.example` 为 `local.env` 并修改 `PYTHON_EXE`（该文件不入库），无需改动其他任何文件。
+个人/设备真实值不进入仓库，而是集中在 `local.env`（不入库，仅提交 `local.env.example` 模板）。换设备后复制 `local.env.example` 为 `local.env`，填写 `USER_NAME`、`OS_NAME`、`PYTHON_EXE`、`GIT_USERNAME`、`GIT_EMAIL` 五项真实值，再运行 `install.ps1`：脚本会自动把这些值替换进 `AGENTS.md` 与 skills 的 `{{...}}` 占位符。无需改动其他任何文件。
 
 ### 安装“规范审查员”预设（可选）
 
